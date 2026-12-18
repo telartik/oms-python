@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Онлайн-магазин — Лабораторна №4</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    select, input, button { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 18px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Оформлення замовлення</h1>
+
+  <form id="checkout-form">
+    <label for="customer-name">Ім'я та прізвище</label>
+    <input id="customer-name" name="customer_name" value="Іван Ткач" required />
+
+    <label for="balance">Баланс клієнта (грн)</label>
+    <input id="balance" name="balance" type="number" value="30000" min="0" step="1" required />
+
+    <label for="product-type">Товар</label>
+    <select id="product-type" name="product_type">
+      <option value="laptop">Ноутбук Lenovo (фізичний, 25000 грн)</option>
+      <option value="antivirus">Антивірус Pro (цифровий, 1200 грн)</option>
+    </select>
+
+    <label for="destination">Район доставки (для фізичного товару)</label>
+    <select id="destination" name="destination">
+      <option value="Центр">Центр</option>
+      <option value="Вишенька">Вишенька</option>
+      <option value="Поділля">Поділля</option>
+      <option value="Замостя">Замостя</option>
+    </select>
+
+    <button type="submit">Відправити замовлення на сервер</button>
+  </form>
+
+  <h2>Відповідь сервера</h2>
+  <pre id="result">Ще немає запитів...</pre>
+
+  <script src="/app.js"></script>
+</body>
+</html>
